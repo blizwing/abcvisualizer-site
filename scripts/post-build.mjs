@@ -2,7 +2,7 @@
 // (inline scripts / third-party URLs) and writes dist/build-hash.json with a SHA-256
 // for every file, so anyone can compare what they were served with the source.
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -37,10 +37,29 @@ if (problems.length) {
   process.exit(1);
 }
 
+// Subresource Integrity: the browser refuses a script or stylesheet whose bytes differ from the hash in the page.
+for (const page of pages) {
+  let html = readFileSync(page, "utf8");
+  html = html.replace(/<(script|link)\b([^>]*)>/gi, (tag, kind, attrs) => {
+    if (/\bintegrity=/.test(attrs)) return tag;
+    const ref = kind.toLowerCase() === "script" ? /\bsrc=["']([^"']+)["']/.exec(attrs) : /\bhref=["']([^"']+)["']/.exec(attrs);
+    if (!ref || (kind.toLowerCase() === "link" && !/rel=["']?(stylesheet|modulepreload)/.test(attrs))) return tag;
+    const file = join(dist, ref[1].replace(/^\//, ""));
+    if (!existsSync(file)) return tag;
+    const sri = "sha384-" + createHash("sha384").update(readFileSync(file)).digest("base64");
+    const withCors = /\bcrossorigin\b/.test(attrs) ? "" : " crossorigin";
+    return tag.replace(/\s*\/?>$/, (end) => ` integrity="${sri}"${withCors}${end}`);
+  });
+  writeFileSync(page, html);
+}
+
+// Signed manifest + public key are served next to the site (and excluded from the hash list: they describe it).
+if (existsSync(new URL("../release/", import.meta.url))) cpSync(new URL("../release/", import.meta.url), join(dist, "release"), { recursive: true });
+
 const files = {};
 for (const f of walk(dist).sort()) {
   const rel = relative(dist, f).replaceAll("\\", "/");
-  if (rel === "build-hash.json") continue;
+  if (rel === "build-hash.json" || rel.startsWith("release/")) continue;
   files[rel] = createHash("sha256").update(readFileSync(f)).digest("hex");
 }
 writeFileSync(join(dist, "build-hash.json"), JSON.stringify({ files }, null, 2) + "\n");

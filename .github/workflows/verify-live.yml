@@ -1,7 +1,7 @@
 name: Verify live site
 
-# Builds the trusted source from this repo and compares every file with what the
-# public site is actually serving. A mismatch means the live site was changed
+# Checks every file the public site serves against release/manifest.json, whose Ed25519 signature is
+# verified with release/public-key.pem. A mismatch means the live site was changed
 # outside this repo (or a deploy is stuck) and the run fails, which emails you.
 
 on:
@@ -26,18 +26,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --ignore-scripts
-      - run: npm run build
-      - name: Compare live files with the build
+      - name: Live files must match the signed manifest
+        run: node scripts/verify.mjs --live "$SITE"
+      - name: Headers must still be present
         run: |
           fail=0
-          for f in $(node -e 'console.log(Object.keys(require("./dist/build-hash.json").files).join(" "))'); do
-            want=$(sha256sum "dist/$f" | cut -d' ' -f1)
-            have=$(curl -fsS --max-time 30 -H 'Cache-Control: no-cache' "$SITE/$f" | sha256sum | cut -d' ' -f1)
-            if [ "$want" != "$have" ]; then echo "MISMATCH: $f"; fail=1; fi
-          done
-          # Headers must still be present.
           hdrs=$(curl -fsSI "$SITE/")
           echo "$hdrs" | grep -qi "content-security-policy:.*frame-ancestors 'none'" || { echo "CSP header missing"; fail=1; }
+          echo "$hdrs" | grep -qi "permissions-policy:.*usb=()" || { echo "landing Permissions-Policy wrong"; fail=1; }
+          hdrs=$(curl -fsSI "$SITE/adb/")
           echo "$hdrs" | grep -qi "permissions-policy:.*usb=(self)" || { echo "Permissions-Policy header missing"; fail=1; }
           exit $fail

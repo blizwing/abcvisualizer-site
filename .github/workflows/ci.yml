@@ -22,6 +22,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
       - run: npm run build
+      - name: Build must match the signed manifest
+        run: node scripts/verify.mjs
       - name: Headers file sanity
         run: |
           grep -q "frame-ancestors 'none'" dist/_headers

@@ -21,3 +21,15 @@ Use GitHub's private vulnerability reporting on this repository
 
 `/build-hash.json` lists the SHA-256 of every served file. Build the repo (`npm ci && npm run build`)
 and compare with `dist/build-hash.json`. A scheduled workflow does this hourly against the live site.
+
+## Signed releases (tamper detection)
+
+- `release/manifest.json` lists the SHA-256 of every served file; `release/manifest.sig` is its Ed25519 signature.
+- The **private key never leaves the maintainer's PC** (not in OneDrive, GitHub or Cloudflare). The public key is
+  `release/public-key.pem`: `MCowBQYDK2VwAyEABJLcxeBrdE+ophgBpK4rc6zQpVryy/W0EG3cEe6IjqI=` (base64 of the SPKI DER).
+- Releasing: `npm run build && node scripts/sign.mjs && git add release && git commit`. CI fails if the build differs
+  from the signed manifest, so an unsigned source change cannot pass.
+- `verify-live.yml` runs hourly: signature valid, every live file equals the signed hash, headers present.
+  Anyone can run `node scripts/verify.mjs --live https://abcvisualizer.blueflameapps.com` themselves.
+- Scripts and stylesheets carry Subresource Integrity hashes, so the browser refuses a modified bundle.
+- Extra layer (dashboard, not in the repo): set the CSP as a Cloudflare Transform Rule so a repo change alone cannot loosen it.
