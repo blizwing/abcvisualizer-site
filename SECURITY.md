@@ -33,3 +33,17 @@ and compare with `dist/build-hash.json`. A scheduled workflow does this hourly a
   Anyone can run `node scripts/verify.mjs --live https://abcvisualizer.blueflameapps.com` themselves.
 - Scripts and stylesheets carry Subresource Integrity hashes, so the browser refuses a modified bundle.
 - Extra layer (dashboard, not in the repo): set the CSP as a Cloudflare Transform Rule so a repo change alone cannot loosen it.
+
+## Review notes (2026-12-14)
+
+Reviewed: command allowlist, DOM building, headers/CSP, dependencies, workflows, key handling.
+- No string reaches the phone except frozen argv from `commands.ts`; the page builds DOM with `textContent` only; no `fetch`,
+  storage of user data, `eval` or inline script; `npm audit` reports 0 vulnerabilities; dependencies are pinned exactly.
+- Residual risks, accepted or to watch:
+  1. Anyone with write access to this repo could replace `release/public-key.pem` together with a new manifest. The key is
+     therefore also published out of band (app repo / site footer): compare before trusting a fork.
+  2. The signature covers the built files, not npm. Dependencies are pinned by `package-lock.json` and installed with `npm ci --ignore-scripts`.
+  3. The ADB key the browser creates lives in this origin's IndexedDB. A script injection would expose it, which is why the CSP forbids
+     anything but our own files. After setup, revoke "USB debugging authorisations" in the phone's developer options if you ticked "always allow".
+  4. The no-exit-code fallback for very old phones judges success from output text (heuristic).
+  5. Losing the signing key means re-keying: replace `release/public-key.pem`, re-sign, and tell users the new key.
