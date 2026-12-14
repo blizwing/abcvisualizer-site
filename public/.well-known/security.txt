@@ -1,0 +1,4 @@
+Contact: https://github.com/blizwing/abcvisualizer-site/security/advisories/new
+Expires: 2027-12-14T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://abcvisualizer.blueflameapps.com/.well-known/security.txt

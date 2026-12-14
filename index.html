@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ABC Visualizer: set up your phone</title>
+    <meta name="description" content="Give ABC Visualizer the permissions Android keeps behind USB debugging, safely." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <p class="eyebrow">BlueFlame · ABC Visualizer</p>
+      <h1>Set up your phone</h1>
+      <p class="lead">
+        A few of ABC Visualizer's features need permissions Android only hands out through USB debugging.
+        Pick the way that suits you. You can turn each permission on, and back off, whenever you like.
+      </p>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>Which permissions, and why?</h2>
+        <dl>
+          <dt>DUMP: read audio-session info</dt>
+          <dd>Lets the app find your music player's audio session so it can follow it. Android only allows this through a computer or Shizuku.</dd>
+          <dt>RECORD_AUDIO: analyse the sound</dt>
+          <dd>Needed to analyse the music. The app can also ask you for this itself.</dd>
+          <dt>POST_NOTIFICATIONS: running notification</dt>
+          <dd>Shows the notification while the visualizer is active. The app can also ask you for this itself.</dd>
+        </dl>
+        <p class="small">Permissions stay on until you turn them off or uninstall the app.</p>
+      </section>
+
+      <section class="choices">
+        <a class="card choice" href="/adb/">
+          <h2>With a computer</h2>
+          <p>Plug the phone in with a USB cable and switch permissions on or off from Chrome or Edge. About a minute.</p>
+          <span class="btn primary">Open the USB setup</span>
+        </a>
+        <a class="card choice" href="#phone">
+          <h2>On the phone itself</h2>
+          <p>No computer? Use Shizuku with Wireless debugging, right on the phone.</p>
+          <span class="btn">Coming soon</span>
+        </a>
+      </section>
+
+      <section class="card trust">
+        <h2>Is this safe?</h2>
+        <ul>
+          <li>The USB page can run <strong>only a short, fixed list of commands</strong>, each shown before you press anything. There is no way to type your own.</li>
+          <li>Nothing leaves your browser, and no data about you is kept.</li>
+          <li>Your phone asks you to approve the computer first. You stay in control.</li>
+          <li>The code is open source, and every release has a published checksum.</li>
+          <li>Prefer not to trust a web page at all? The USB page also has copy-and-paste commands.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="phone">
+        <h2>Set up from the phone itself (Shizuku)</h2>
+        <p>A step-by-step walkthrough is coming soon.</p>
+      </section>
+    </main>
+
+    <footer class="wrap small">
+      <p>
+        <a href="https://github.com/blizwing/abcvisualizer-site" rel="noopener noreferrer">Source code</a> ·
+        <a href="/build-hash.json">Build checksums</a> ·
+        <a href="/.well-known/security.txt">Report a security problem</a> ·
+        <a href="https://blueflameapps.com/" rel="noopener noreferrer">BlueFlame</a>
+      </p>
+    </footer>
+  </body>
+</html>

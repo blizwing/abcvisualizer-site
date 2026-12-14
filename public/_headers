@@ -1,0 +1,20 @@
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Only the /adb/ page may use USB. Every other page denies it outright.
+# (Cloudflare joins duplicate headers, so Permissions-Policy is set per path, never in /*.)
+/
+  Permissions-Policy: usb=(), serial=(), hid=(), bluetooth=(), camera=(), microphone=(), geolocation=(), payment=()
+
+/adb/*
+  Permissions-Policy: usb=(self), serial=(), hid=(), bluetooth=(), camera=(), microphone=(), geolocation=(), payment=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

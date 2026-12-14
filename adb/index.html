@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ABC Visualizer: set up with a computer (USB)</title>
+    <meta name="description" content="Turn ABC Visualizer's special permissions on or off from your browser over USB." />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="wrap">
+      <p class="eyebrow"><a href="/">ABC Visualizer</a> · USB setup</p>
+      <h1>Set up with a computer</h1>
+      <p class="lead">
+        Turn ABC Visualizer's special permissions on, or back off, over USB from this browser.
+        Each switch runs one short command, shown before you press it.
+      </p>
+    </header>
+
+    <main class="wrap">
+      <noscript><p class="banner bad">This page needs JavaScript to talk to your phone.</p></noscript>
+      <p id="unsupported" class="banner bad" hidden>
+        Your browser can't talk to USB devices. Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on a
+        computer (Windows, Mac, Linux or ChromeOS). No computer? <a href="/#phone">Set up from the phone itself</a>.
+      </p>
+
+      <section class="card trust">
+        <h2>What this page can and can't do</h2>
+        <ul>
+          <li>It can run <strong>only the short list of commands shown on this page</strong>. There is no way to type your own.</li>
+          <li>Nothing leaves your browser: it makes no network requests after loading and keeps no data about you.</li>
+          <li>Your phone asks you to approve the computer first. You stay in control.</li>
+          <li>The code is open source, and every release has a published checksum.</li>
+        </ul>
+        <p class="small">Prefer not to trust a web page at all? Use the <a href="#manual">copy-and-paste commands</a> instead.</p>
+      </section>
+
+      <section class="card" id="step1">
+        <h2><span class="n">1</span> Get your phone ready</h2>
+        <ol>
+          <li>Install ABC Visualizer on the phone and open it once.</li>
+          <li>Settings → About phone → tap <strong>Build number</strong> seven times to unlock Developer options.</li>
+          <li>Settings → Developer options → turn on <strong>USB debugging</strong>.</li>
+          <li><strong>OnePlus / OPPO / Realme:</strong> in Developer options also turn on <strong>Disable permission monitoring</strong>, or the changes will be refused.</li>
+          <li>Plug the phone into this computer with a data cable, and set USB mode to <strong>File transfer</strong> if asked.</li>
+        </ol>
+        <p class="small">
+          If another tool is running <code>adb</code> (Android Studio, for example), close it or run <code>adb kill-server</code> first,
+          otherwise the browser can't use the phone.
+        </p>
+      </section>
+
+      <section class="card" id="step2">
+        <h2><span class="n">2</span> Connect</h2>
+        <p>Your browser will show a list of USB devices. Pick your phone. Then look at the phone and tap <strong>Allow</strong> on the "Allow USB debugging?" box.</p>
+        <p class="small">Tip: on a computer you share with others, do <em>not</em> tick "Always allow from this computer".</p>
+        <button id="connect" class="btn primary" type="button">Connect my phone</button>
+        <p id="connect-status" class="status" role="status" aria-live="polite"></p>
+        <div id="device" class="devinfo" hidden></div>
+      </section>
+
+      <section class="card" id="step3" hidden>
+        <h2><span class="n">3</span> Permissions</h2>
+        <p>Switch each one on or off. The command under each switch is exactly what will be sent.</p>
+        <ul id="perms" class="perms"></ul>
+        <div class="row">
+          <button id="all-on" class="btn primary" type="button">Turn everything on</button>
+          <button id="refresh" class="btn" type="button">Refresh</button>
+        </div>
+        <p id="perm-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card" id="step4" hidden>
+        <h2><span class="n">4</span> Finish</h2>
+        <p>When you're done, disconnect the phone.</p>
+        <button id="disconnect" class="btn" type="button">Disconnect the phone</button>
+        <p class="small">
+          Afterwards you can switch <strong>USB debugging</strong> off again (and use <em>Revoke USB debugging authorizations</em> in
+          Developer options). Permissions you turned on stay on until you turn them off or uninstall the app.
+        </p>
+      </section>
+
+      <section class="card" id="manual">
+        <h2>Prefer to do it yourself?</h2>
+        <p>Install <a href="https://developer.android.com/tools/releases/platform-tools" rel="noopener noreferrer">Android platform-tools</a> from Google, connect the phone, and paste these into a terminal. They are the same commands this page would run.</p>
+        <pre id="manual-cmds" class="code"></pre>
+        <button id="copy" class="btn" type="button">Copy</button>
+      </section>
+
+      <section class="card" id="trouble">
+        <h2>If something goes wrong</h2>
+        <dl>
+          <dt>"Another program is using the phone"</dt>
+          <dd>Close Android Studio and any running adb, or run <code>adb kill-server</code>, unplug and reconnect.</dd>
+          <dt>No phone in the list</dt>
+          <dd>Try another cable (some are charge-only), set USB mode to File transfer, and make sure USB debugging is on.</dd>
+          <dt>A change was refused</dt>
+          <dd>On OnePlus/OPPO/Realme turn on <strong>Disable permission monitoring</strong> in Developer options. On Xiaomi turn on <strong>USB debugging (Security settings)</strong>.</dd>
+          <dt>The phone never showed an Allow box</dt>
+          <dd>Unplug, replug, and keep the screen on. If you tapped "Deny" before, use <em>Revoke USB debugging authorizations</em> in Developer options.</dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="wrap small">
+      <p>
+        <a href="/">Home</a> ·
+        <a href="https://github.com/blizwing/abcvisualizer-site" rel="noopener noreferrer">Source code</a> ·
+        <a href="/build-hash.json">Build checksums</a> ·
+        <a href="/.well-known/security.txt">Report a security problem</a> ·
+        <a href="https://blueflameapps.com/" rel="noopener noreferrer">BlueFlame</a>
+      </p>
+    </footer>
+
+    <script type="module" src="/src/adb-page.ts"></script>
+  </body>
+</html>
