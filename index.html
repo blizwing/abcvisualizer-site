@@ -41,7 +41,7 @@
         <a class="card choice" href="#phone">
           <h2>On the phone itself</h2>
           <p>No computer? Use Shizuku with Wireless debugging, right on the phone.</p>
-          <span class="btn">Coming soon</span>
+          <span class="btn">See the steps</span>
         </a>
       </section>
 
@@ -58,7 +58,15 @@
 
       <section class="card" id="phone">
         <h2>Set up from the phone itself (Shizuku)</h2>
-        <p>A step-by-step walkthrough is coming soon.</p>
+        <p>No computer needed. Shizuku is a free app that lets other apps use Android's own debugging access, once you allow each one.</p>
+        <ol>
+          <li>Install <strong>Shizuku</strong> from Google Play or its official GitHub page.</li>
+          <li>On the phone: Settings, About phone, tap <strong>Build number</strong> seven times, then open Developer options and switch on <strong>Wireless debugging</strong> (join a Wi-Fi network first).</li>
+          <li>Open Shizuku and choose <strong>Start via Wireless debugging</strong>. Follow its pairing steps (it shows a pairing code you type into a notification), then press Start.</li>
+          <li>Open <strong>ABC Visualizer</strong>, then Settings, then <strong>Check permissions</strong>. Tap <strong>Grant with Shizuku</strong> and allow ABC Visualizer inside Shizuku when it asks.</li>
+          <li>The app confirms when both permissions are on. They stay on until you turn them off or uninstall the app.</li>
+        </ol>
+        <p class="small">After a restart you only need to start Shizuku again if you grant something new; the permissions already given are kept. The app can only ask Shizuku for the same two grants the USB page offers, nothing else. On OnePlus phones, if a grant is refused, switch off <strong>Disable permission monitoring</strong> in Developer options.</p>
       </section>
     </main>
 
